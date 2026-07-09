@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# 報告書作成ツール (report-builder)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+画像をA4縦・2×3段のレイアウトに整理して点検報告書を作成するWebアプリです。
 
-Currently, two official plugins are available:
+**公開URL: https://yusuke-arai-succeed.github.io/report-builder/**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 主な機能
 
-## React Compiler
+- 画像プールからのドラッグ＆ドロップ配置・並び替え(全体表示画面でも操作可能)
+- 満杯のページへドロップした場合、挿入位置から後続の写真を自動でずらし、あふれた分は次ページへ送る
+- 画像への丸・四角の注釈描画
+- 各写真への通し番号自動表示・コメント入力
+- ページ単位の表示と、全ページを俯瞰する全体表示の切り替え
+- 案件名・報告書タイトルの入力
+- PDF出力
+- ブラウザへの自動保存、および名前を付けた案件の保存・呼び出し
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 開発
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # ローカル開発サーバー
+npm run build    # 本番ビルド (dist/)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`main` ブランチへの push で GitHub Actions が自動的に GitHub Pages へデプロイします(`.github/workflows/deploy.yml`)。
+
+`demo-images/` には動作確認用のサンプル画像が入っています。
