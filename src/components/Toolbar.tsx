@@ -20,6 +20,7 @@ export function Toolbar({
   onSaveProject,
   onOpenProject,
   onDeleteProject,
+  onLogout,
 }: {
   projectName: string
   title: string
@@ -34,6 +35,7 @@ export function Toolbar({
   onSaveProject: () => void
   onOpenProject: (id: string) => void
   onDeleteProject: (id: string) => void
+  onLogout: () => void
 }) {
   const [showSaved, setShowSaved] = useState(false)
 
@@ -102,6 +104,9 @@ export function Toolbar({
       </div>
       <button type="button" className="export-btn" onClick={onExportPdf} disabled={exporting}>
         {exporting ? 'PDF作成中…' : 'PDFを出力'}
+      </button>
+      <button type="button" className="logout-btn" onClick={onLogout} title="ログアウト">
+        ログアウト
       </button>
     </div>
   )

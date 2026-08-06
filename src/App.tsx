@@ -13,6 +13,7 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import './App.css'
 import { BoxPickerModal } from './components/BoxPickerModal'
 import { ImagePool } from './components/ImagePool'
+import { LoginScreen } from './components/LoginScreen'
 import { OverviewView } from './components/OverviewView'
 import { PageEditorView } from './components/PageEditorView'
 import { PageSheet } from './components/PageSheet'
@@ -21,11 +22,13 @@ import { createEmptyReport } from './factory'
 import { exportPagesToPdf } from './pdfExport'
 import {
   deleteProject,
+  isLoggedIn,
   listSavedProjects,
   loadAutosave,
   loadProject,
   saveAutosave,
   saveProject,
+  setLoggedIn,
   type SavedProjectMeta,
 } from './persistence'
 import { fileToImageAsset, reducer } from './state'
@@ -51,6 +54,7 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<SavedProjectMeta[]>(() => listSavedProjects())
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
   const [showBoxPicker, setShowBoxPicker] = useState(false)
+  const [authed, setAuthed] = useState(() => isLoggedIn())
   const exportRefs = useRef<Array<HTMLDivElement | null>>([])
   const autosaveTimer = useRef<number | undefined>(undefined)
   const saveMessageTimer = useRef<number | undefined>(undefined)
@@ -173,9 +177,25 @@ export default function App() {
     setSavedProjects(listSavedProjects())
   }
 
+  function handleLogout() {
+    setLoggedIn(false)
+    setAuthed(false)
+  }
+
   const totalPages = state.report.pages.length
 
   const exportLayerPages = useMemo(() => state.report.pages, [state.report.pages])
+
+  if (!authed) {
+    return (
+      <LoginScreen
+        onSuccess={() => {
+          setLoggedIn(true)
+          setAuthed(true)
+        }}
+      />
+    )
+  }
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
@@ -194,6 +214,7 @@ export default function App() {
           onSaveProject={handleSaveProject}
           onOpenProject={handleOpenProject}
           onDeleteProject={handleDeleteProject}
+          onLogout={handleLogout}
         />
         <div className="app-body">
           <ImagePool images={state.pool} onUpload={handleUpload} onOpenBoxPicker={() => setShowBoxPicker(true)} />
@@ -258,8 +279,9 @@ export default function App() {
       {showBoxPicker && (
         <BoxPickerModal
           onClose={() => setShowBoxPicker(false)}
-          onImport={(images) => {
+          onImport={(images, projectName) => {
             dispatch({ type: 'ADD_IMAGES', images })
+            dispatch({ type: 'SET_PROJECT_NAME', projectName })
             setShowBoxPicker(false)
           }}
         />

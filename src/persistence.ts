@@ -3,6 +3,24 @@ import type { AppState } from './state'
 
 const AUTOSAVE_KEY = 'reportBuilder.autosave.v1'
 const PROJECTS_KEY = 'reportBuilder.savedProjects.v1'
+const AUTH_KEY = 'reportBuilder.auth.v1'
+
+export function isLoggedIn(): boolean {
+  try {
+    return localStorage.getItem(AUTH_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function setLoggedIn(value: boolean) {
+  try {
+    if (value) localStorage.setItem(AUTH_KEY, '1')
+    else localStorage.removeItem(AUTH_KEY)
+  } catch {
+    // storage unavailable - login state just won't persist across reloads
+  }
+}
 
 export interface SavedProjectMeta {
   id: string

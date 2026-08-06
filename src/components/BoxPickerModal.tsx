@@ -8,7 +8,7 @@ export function BoxPickerModal({
   onImport,
   onClose,
 }: {
-  onImport: (images: ImageAsset[]) => void
+  onImport: (images: ImageAsset[], projectName: string) => void
   onClose: () => void
 }) {
   const [projectName, setProjectName] = useState('')
@@ -57,7 +57,10 @@ export function BoxPickerModal({
 
   function handleImport() {
     if (!images || selectedIds.size === 0) return
-    onImport(images.filter((img) => selectedIds.has(img.id)))
+    onImport(
+      images.filter((img) => selectedIds.has(img.id)),
+      projectName,
+    )
   }
 
   return (
