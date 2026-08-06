@@ -11,6 +11,7 @@ import {
 import { arrayMove } from '@dnd-kit/sortable'
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import './App.css'
+import { BoxPickerModal } from './components/BoxPickerModal'
 import { ImagePool } from './components/ImagePool'
 import { OverviewView } from './components/OverviewView'
 import { PageEditorView } from './components/PageEditorView'
@@ -49,6 +50,7 @@ export default function App() {
   const [dragImageSrc, setDragImageSrc] = useState<string | null>(null)
   const [savedProjects, setSavedProjects] = useState<SavedProjectMeta[]>(() => listSavedProjects())
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
+  const [showBoxPicker, setShowBoxPicker] = useState(false)
   const exportRefs = useRef<Array<HTMLDivElement | null>>([])
   const autosaveTimer = useRef<number | undefined>(undefined)
   const saveMessageTimer = useRef<number | undefined>(undefined)
@@ -194,7 +196,7 @@ export default function App() {
           onDeleteProject={handleDeleteProject}
         />
         <div className="app-body">
-          <ImagePool images={state.pool} onUpload={handleUpload} />
+          <ImagePool images={state.pool} onUpload={handleUpload} onOpenBoxPicker={() => setShowBoxPicker(true)} />
           <div className="app-main">
             {view === 'page' ? (
               <PageEditorView
@@ -252,6 +254,16 @@ export default function App() {
       </div>
 
       <DragOverlay>{dragImageSrc ? <img src={dragImageSrc} className="drag-overlay-img" alt="" /> : null}</DragOverlay>
+
+      {showBoxPicker && (
+        <BoxPickerModal
+          onClose={() => setShowBoxPicker(false)}
+          onImport={(images) => {
+            dispatch({ type: 'ADD_IMAGES', images })
+            setShowBoxPicker(false)
+          }}
+        />
+      )}
     </DndContext>
   )
 }

@@ -26,9 +26,11 @@ function PoolItem({ image }: { image: ImageAsset }) {
 export function ImagePool({
   images,
   onUpload,
+  onOpenBoxPicker,
 }: {
   images: ImageAsset[]
   onUpload: (files: FileList) => void
+  onOpenBoxPicker: () => void
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: 'pool-dropzone' })
   const inputRef = useRef<HTMLInputElement>(null)
@@ -39,6 +41,9 @@ export function ImagePool({
         <h2>画像プール</h2>
         <button type="button" onClick={() => inputRef.current?.click()}>
           + 画像を追加
+        </button>
+        <button type="button" className="pool-box-btn" onClick={onOpenBoxPicker}>
+          Boxから選択(デモ)
         </button>
         <input
           ref={inputRef}
